@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card p-4">
+      <h3>Booking Confirmed</h3>
+      <p><strong>Booking ID:</strong> {{ booking['id'] }}</p>
+      <p><strong>Guest:</strong> {{ booking['customer'] }} — {{ booking['phone'] }}</p>
+      <p><strong>Room:</strong> {{ booking['room_name'] }}</p>
+      <p><strong>Days:</strong> {{ booking['days'] }}</p>
+      <p><strong>Total:</strong> ₹{{ '%.2f'|format(booking['total']) }}</p>
+      <a href="{{ url_for('show_bookings') }}" class="btn btn-primary">View My Bookings</a>
+      <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Back to rooms</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

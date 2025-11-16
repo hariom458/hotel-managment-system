@@ -1,0 +1,6 @@
+body { padding-top:70px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background: #f8fafc; }
+.hotel-brand { font-weight:700; letter-spacing:1px; }
+.card-room { border-radius:12px; transition: transform .18s ease, box-shadow .18s ease; }
+.card-room:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(10,20,50,0.08); }
+.room-img { height:160px; object-fit:cover; border-top-left-radius:12px; border-top-right-radius:12px; }
+footer { padding: 2rem 0; text-align:center; color:#666; }

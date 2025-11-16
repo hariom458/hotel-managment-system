@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="py-5 text-center">
+  <h1 class="display-5">Welcome to Shah Hotel</h1>
+  <p class="lead">Select from our wide variety of rooms — find the perfect stay.</p>
+</div>
+<div class="row mb-3 align-items-center">
+  <div class="col-md-4">
+    <form class="d-flex" method="get" action="{{ url_for('index') }}">
+      <input class="form-control me-2" name="search" placeholder="Search by name, type or ID" value="{{ request.args.get('search','') }}">
+      <button class="btn btn-outline-primary">Search</button>
+    </form>
+  </div>
+  <div class="col-md-4">
+    <form method="get" action="{{ url_for('index') }}" class="d-flex">
+      <select class="form-select me-2" name="type">
+        <option value="">All types</option>
+        {% for t in types %}<option value="{{ t }}" {% if request.args.get('type')==t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select>
+      <select class="form-select me-2" name="sort">
+        <option value="">Sort</option>
+        <option value="price_asc" {% if request.args.get('sort')=='price_asc' %}selected{% endif %}>Price: Low → High</option>
+        <option value="price_desc" {% if request.args.get('sort')=='price_desc' %}selected{% endif %}>Price: High → Low</option>
+      </select>
+      <button class="btn btn-primary">Apply</button>
+    </form>
+  </div>
+  <div class="col-md-4 text-end">
+    <a class="btn btn-success" href="{{ url_for('show_bookings') }}">View Bookings</a>
+  </div>
+</div>
+<div class="row g-4">
+  {% for r in rooms %}
+  <div class="col-md-4">
+    <div class="card card-room h-100">
+      <img src="{{ url_for('static', filename='images/rooms/' + r['img']) }}" class="room-img w-100" alt="{{ r['name'] }}">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">#{{ r['id'] }} — {{ r['name'] }}</h5>
+        <p class="mb-1 text-muted">{{ r['type'] }}</p>
+        <p class="card-text text-truncate">{{ r.get('description','Comfortable stay at Shah Hotel') }}</p>
+        <div class="mt-auto">
+          <p class="mb-1"><strong>₹{{ '%.2f'|format(r['price']) }}</strong> / night</p>
+          <p class="mb-1"><small>Available: {{ r['quantity'] }}</small></p>
+          <a href="{{ url_for('room_detail', room_id=r['id']) }}" class="btn btn-primary btn-sm">Details</a>
+          <a href="{{ url_for('book', room_id=r['id']) }}" class="btn btn-outline-primary btn-sm">Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12"><p>No rooms match your search.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <img src="{{ url_for('static', filename='images/rooms/' + room['img']) }}" class="img-fluid rounded" alt="{{ room['name'] }}">
+  </div>
+  <div class="col-md-6">
+    <h2>#{{ room['id'] }} — {{ room['name'] }}</h2>
+    <p class="text-muted">{{ room['type'] }}</p>
+    <p><strong>Price:</strong> ₹{{ '%.2f'|format(room['price']) }} / night</p>
+    <p><strong>Available:</strong> {{ room['quantity'] }}</p>
+    <a href="{{ url_for('book', room_id=room['id']) }}" class="btn btn-success">Book Now</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Back</a>
+  </div>
+</div>
+{% endblock %}
